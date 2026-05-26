@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+    {% block content %}
+   
+<div class="container mt-5">
+    <h2 class="mb-4 fw-bold text-center">Edit Doctors</h2>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="mt-3">
+            <label>Name</label>
+            <input type="text" name="name" value="{{ doctorsedit.name }}" class="form-control" required>
+        </div>
+        <div class="mt-3">
+            <label>Specilization</label>
+            <input type="text" name="specialization" value="{{ doctorsedit.specialization }}" class="form-control" required>
+        </div>
+        <div class="mt-3">
+            <label>Phone</label>
+            <input type="tel" name="phone" value="{{ doctorsedit.phone }}" class="form-control" required>
+        </div>
+        <div class="mt-3">
+            <label>Email</label>
+            <input type="email" name="email" value="{{ doctorsedit.email }}" class="form-control" required>
+        </div>
+        <div class="mt-3">
+            <label>Address</label>
+            <input type="text" name="address" value="{{doctorsedit.address}}" class="form-control" required>
+        </div>
+        <div class="mt-3">
+            <label>Available Date & Time</label>
+            <textarea name="availabledateandtime" row="5" class="form-control" required placeholder="Mon-Fri,9:00AM - 6:00PM" {{ doctorsedit.availabledateandtim }}></textarea>
+        </div>
+        <div class="mt-3">
+            <label>Biogrophy</label>
+            <textarea name="biography" class="form-control" row="4" placeholder="Enter Biogrophy Details" required {{ doctorsedit.biography }}></textarea>
+        </div>
+        <div class="mt-3">
+            <label>Education</label>
+            <textarea  name="education" row="3" class="form-control" placeholder="Enter Education Qualification" required {{ doctorsedit.education}}></textarea>
+        </div>
+        <div class="mt-3">
+            <label>Profile image</label>
+            <input type="file" name="image" value="{{ doctorsedit.image }}" class="form-control" required>
+        </div>
+        <button type="submit" class="btn btn-success px-2 " style="margin: auto; display:block; margin-top: 10px; width:10%">Save</button>
+        <a href="{% url 'docterslist' %}" class="btn btn-secondary px-2 " style="margin:auto; display: block;margin-top: 10px;width: 10%;">← Back</a>
+    </form>
+
+</div>
+
+    {% endblock %}

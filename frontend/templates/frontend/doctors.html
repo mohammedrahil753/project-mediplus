@@ -1,0 +1,56 @@
+{% extends 'frontend/base.html' %}
+
+{% block content %}
+<style>
+    .card-img-top{
+        width: 100%;
+        height: 230px;
+        object-fit: cover;
+    }
+</style>
+<!-- Breadcrumbs -->
+		<div class="breadcrumbs overlay">
+			<div class="container">
+				<div class="bread-inner">
+					<div class="row">
+						<div class="col-12">
+							<h2>Doctors</h2>
+							<ul class="bread-list">
+								<li><a href="{% url 'index' %}">Home</a></li>
+								<li><i class="icofont-simple-right"></i></li>
+								<li class="active">Doctors</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+        <!-- End Breadcrumbs -->
+
+
+<div class="container mt-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center g-3 mb-4">
+        <h3 class="fw-bold">Doctors list</h3>
+        <a href="{% url 'docters' %}" class="btn btn-success">Add Doctors</a>
+    </div>
+    <div class="row">
+        {% for i in doctor %}
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card h-100" style="padding: 10px;">
+                <a href="{% url 'doctorsfulldetails' i.id %}">
+                    <img src="{{ i.image.url }}" class="card-img-top border rounded" alt="{{ i.name }}">
+                </a>
+                <div class="card-body">
+                   <h5>{{ i.name }}</h5>
+                   <p>{{ i.specialization }}</p>
+                   <div class="d-flex justify-content-between">
+                    <a href="{% url 'appoinment' %}" class="btn btn-warning text-white btn-sm " style="display: block; margin:0 auto;" >Appoinment</a>
+                   </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %} 
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+    .card-img-top{
+        width: 100%;
+        height: 230px;
+        object-fit: cover;
+    }
+</style>
+<div class="container mt-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center g-3 mb-4">
+        <h3 class="fw-bold">Doctors list</h3>
+        <a href="{% url 'docters' %}" class="btn btn-success">Add Doctors</a>
+    </div>
+    <div class="row">
+        {% for i in docterslist %}
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card h-100">
+                <a href="{% url 'doctorsfulldetails' i.id %}">
+                    <img src="{{ i.image.url }}" class="card-img-top" alt="{{ i.name }}">
+                </a>
+                <div class="card-body">
+                   <h5>{{ i.name }}</h5>
+                   <p>{{ i.specialization }}</p>
+                   <div class="d-flex justify-content-between">
+                    <a href="{% url 'doctorsedit' i.id %}" class="btn btn-warning text-white btn-sm">EDIT</a>
+                    <a href="{% url 'doctersdelete' i.id %}" class="btn btn-success btn-sm">DELETE</a>
+                   </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %} 
+    </div>
+
+</div>
+{% endblock %}
