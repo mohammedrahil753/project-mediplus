@@ -15,8 +15,9 @@
     .column2{
         border-radius: 5px;
     }
-    .column2 p{
+    .text{
         text-align: justify;
+        word-break: break-word;
     }
 </style>
 <div class="container border border-white p-3 border rounded-3">
@@ -45,7 +46,7 @@
             <h6 style="color: rgb(168, 27, 168);">Biogrophy</h6>
             <p>{{ full.biography }}</p><br>
             <h6 style="color: rgb(189, 12, 189);">Education</h6>
-            <p>{{ full.education|linebreaks }}</p>
+            <p class="text">{{ full.education }}</p>
 
         </div>
 
