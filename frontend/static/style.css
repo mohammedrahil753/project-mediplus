@@ -1718,18 +1718,53 @@ body{
 	background-image:url('img/client-bg.jpg');
 	background-size:cover;
 	background-position:center;
-	padding:100px 0px;
+	padding:40px 0px;
 	position:relative;
 }
+.clients .owl-carousel.clients-slider {
+	display: flex !important;
+	flex-wrap: nowrap !important;
+	justify-content: center !important;
+	align-items: center !important;
+	gap: 16px !important;
+	padding: 0 10px !important;
+}
+.clients .owl-carousel.clients-slider .owl-stage-outer {
+	overflow: visible !important;
+}
+.clients .owl-carousel.clients-slider .owl-stage {
+	display: flex !important;
+	flex-wrap: nowrap !important;
+	align-items: center !important;
+	justify-content: center !important;
+	white-space: nowrap !important;
+}
+.clients .owl-carousel.clients-slider .owl-item {
+	float: none !important;
+	display: flex !important;
+	justify-content: center !important;
+	align-items: center !important;
+	flex: 0 0 auto !important;
+	width: auto !important;
+	min-width: 90px !important;
+	margin: 0 8px !important;
+}
 .clients .single-clients{
-	
+	display: inline-flex;
+	justify-content: center;
+	align-items: center;
+	flex: 0 0 90px;
+	width: 90px;
+	padding: 0;
+	margin: 0;
 }
 .clients .single-clients img {
 	width: 100%;
+	max-width: 90px;
+	height: auto;
 	cursor: pointer;
-	text-align: center;
-	float: none;
-	padding: 0 35px;
+	padding: 0;
+	margin: 0;
 }
 /*========================
 	End Clients CSS

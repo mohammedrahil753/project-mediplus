@@ -2,7 +2,7 @@ from urllib import request
 
 from django.shortcuts import render,redirect
 from .models import user,doctors
-from frontend.models import contact
+from frontend.models import contact, Appointment
 
 # Create your views here.
 def register(request):
@@ -106,6 +106,11 @@ def doctorsfulldetails(request,id):
       return redirect('login')
    full=doctors.objects.get(id=id)
    return render(request,"doctorsfulldetails.html",{'full':full})
+def appointment(request):
+   if 'user_id' not in request.session:
+      return redirect('login')
+   appointments = Appointment.objects.all().order_by('-id')
+   return render(request, "appointment.html", {'appoinment': appointments})
 def enqurries(request):
    if 'user_id' not in request.session:
       return redirect('login')

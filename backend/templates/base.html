@@ -32,29 +32,47 @@
         }
         .topbar{
             background-color: orangered;
-            margin-left:250px ;
+            margin-left:250px;
             position: fixed;
             top: 0;
             display: flex;
             justify-content: space-between;
-            width: 80%;
+            width: calc(100% - 250px);
             align-items: center;
             height: 70px;
-
+            padding: 0 20px;
+            box-sizing: border-box;
+            z-index: 10;
         }
         .formss{
             display: flex;
             gap: 10px;
             margin-right: 10px;
             align-items: center;
+            width: 100%;
+            justify-content: flex-end;
+        }
+        .formss form{
+            display: flex;
+            align-items: center;
+            margin: 0;
+        }
+        .formss input[type="text"]{
+            width: 280px;
+            margin: 0;
+            border: none;
+            border-radius: 20px;
+            padding: 10px 15px;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            font-size: 14px;
         }
         .formss a:hover{
             color: rgb(43, 147, 226);
-
         }
         .formss a{
             color: rgb(53, 13, 90);
             text-decoration: none;
+            font-size: 16px;
         }
         .sidebar a:hover{
             background-color: rgb(210, 167, 110);
